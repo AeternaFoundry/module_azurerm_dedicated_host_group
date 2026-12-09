@@ -10,6 +10,11 @@ Optional:
     - automatic_placement_enabled
     - tags
     - zone
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +25,12 @@ EOT
     automatic_placement_enabled = optional(bool)
     tags                        = optional(map(string))
     zone                        = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -27,7 +38,7 @@ EOT
         can(regex("^[^_\\W][\\w-.]{0,78}[\\w]$", v.name))
       )
     ])
-    error_message = ""
+    error_message = "must match ^[^_\\W][\\w-.]{0,78}[\\w]$"
   }
   validation {
     condition = alltrue([
